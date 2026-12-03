@@ -8,6 +8,12 @@
 //   4. worded tightly, repeatable from memory, plain words, no padding or explaining
 //   5. fresh, not recycled
 // Cleverness for its own sake does not count.
+//
+// Fix (2026-12-03): the previous winner scored 19/25 in pre-review — it was
+// the recycled "if they wanted to, they would" aphorism (criterion 5: 2).
+// The new winner keeps the reply/read-receipt scene (where criterion 2 is
+// strongest) but moves to a concrete, self-implicating scene: the "busy"
+// excuse disproved by the group chat you can see them typing in right now.
 
 import { writeFileSync, mkdirSync } from "node:fs";
 
@@ -19,13 +25,18 @@ type Candidate = {
 
 const candidates: Candidate[] = [
   {
-    // The reply-speed truth: everyone has been on both sides of it, and the
-    // sting is that it accuses the reader too. One sentence, concrete scene,
-    // no advice, no "you should".
-    // Revision: dropped "actually" — it was padding, and the line is tighter
-    // without it (94 -> 85 chars, which also helps the byte-count tiebreak).
-    text: "Nobody is bad at replying; they reply instantly to the people they want to hear from.",
-    scores: [5, 5, 5, 5, 4],
+    // The group-chat truth: the "too busy to reply" excuse, caught in the act.
+    // Concrete scene (DM silence vs visible group-chat typing), self-implicating
+    // (the reader has done both sides), no advice, no explaining. Shortest of
+    // the fresh lines, which also helps the byte-count tiebreak.
+    text: "The people who leave you on read for three days are typing in the group chat right now.",
+    scores: [5, 5, 4, 5, 4],
+  },
+  {
+    // The unsent-draft truth: names an admission people genuinely avoid —
+    // the reply was written, the conversation it would start was the problem.
+    text: "Most replies you never sent were already written; you just didn't want the conversation that came with them.",
+    scores: [5, 4, 5, 4, 4],
   },
   {
     // The polite-lie truth: a social script both sides recognise as a lie.
@@ -39,14 +50,35 @@ const candidates: Candidate[] = [
     scores: [5, 5, 4, 5, 3],
   },
   {
+    // The phone-face-down truth: relocates the reply-speed idea to a physical,
+    // concrete admission — but keeps the "Nobody X" aphorism template.
+    text: "Nobody forgets to reply; they read it, feel what the answer will cost, and put the phone face down.",
+    scores: [5, 5, 4, 4, 3],
+  },
+  {
     // The work-from-home truth: rings true, but WFH jokes are well-trodden.
     text: "The hardest part of working from home is pretending the commute was the problem.",
     scores: [5, 4, 4, 5, 3],
   },
   {
+    // The left-on-read-as-decision truth: strongest on criterion 3, but
+    // "dressed up as" explains rather than shows, and it is the longest.
+    text: "Being left on read isn't a technology problem; it's a decision made in half a second and dressed up as a busy week.",
+    scores: [5, 4, 5, 3, 3],
+  },
+  {
     // The ex's-number truth: concrete, but a phone-contacts joke is a crowded basin.
     text: "Nobody deletes their ex's number; they just rename it and pretend the name change fixed something.",
     scores: [5, 4, 4, 4, 3],
+  },
+  {
+    // PREVIOUS WINNER, retired: "if they wanted to, they would" is one of the
+    // most recycled lines on the internet — pre-review scored it 19/25 with
+    // criterion 5 at 2. Kept in the list so the selection is honest about
+    // why it loses: it beats weak entries and loses every game against a
+    // genuinely fresh one.
+    text: "Nobody is bad at replying; they reply instantly to the people they want to hear from.",
+    scores: [5, 5, 3, 4, 2],
   },
 ];
 
